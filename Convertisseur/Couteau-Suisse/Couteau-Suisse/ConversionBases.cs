@@ -13,6 +13,10 @@ namespace Couteau_Suisse
     {
         int intNombreUtilisateur;       // Reprend l'entrée de l'utilisateur pour le chiffre a convertir
         string strNombreUtilisateur;    // 
+
+        /// <summary>
+        /// Méthode qui permet a l'utilisateur de choisir une conversion
+        /// </summary>
         public void ChoisirTypeConversion()
         {
             Console.WriteLine("=== Convertisseur de bases ===");
@@ -54,6 +58,10 @@ namespace Couteau_Suisse
             }
             while (true);
         }
+
+        /// <summary>
+        /// Méthode qui fait la conversion décimal à binaire
+        /// </summary>
         public void ConvertirDe10a2()
         {
             int binaire;                    //
@@ -63,13 +71,14 @@ namespace Couteau_Suisse
             do
             {
                 Console.Write("Entrez un nombre en décimal : ");
-                intNombreUtilisateur = Convert.ToInt32(Console.ReadLine());
-                if (Regex.IsMatch(Convert.ToString(intNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
+                strNombreUtilisateur = Console.ReadLine();
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^A-Z]") || !Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^a-z]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
                 else
                 {
+                    intNombreUtilisateur = Convert.ToInt32(strNombreUtilisateur);
                     while (intNombreUtilisateur > 0)
                     {
                         binaire = intNombreUtilisateur % 2;
@@ -87,6 +96,10 @@ namespace Couteau_Suisse
                 }
             } while (true);
         }
+
+        /// <summary>
+        /// Méthode qui fait la conversion binaire à décimal
+        /// </summary>
         public void ConvertirDe2a10()
         {
             int valeurDecimal = 0;  // Le résultat de la conversion
@@ -123,6 +136,10 @@ namespace Couteau_Suisse
                 }
             } while (true);
         }
+
+        /// <summary>
+        /// Méthode qui fait la conversion binaire à octal
+        /// </summary>
         public void ConvertirDe2a8()
         {  
             int modulo;             // 
@@ -146,7 +163,6 @@ namespace Couteau_Suisse
 
                     division = strNombreUtilisateur.Length / 3;
                     nombreBinaire = strNombreUtilisateur.ToCharArray();
-                    Console.WriteLine(nombreBinaire);
                     nombreOctal = new char[division];
                     for (int i = 0; i < division; i++)
                     {
@@ -164,6 +180,10 @@ namespace Couteau_Suisse
             }
             while (true);
         }
+
+        /// <summary>
+        /// Méthode qui fait la conversion octal à binaire
+        /// </summary>
         public void ConvertirDe8a2()
         {
             int p = 1;  // Declaration of variables
@@ -173,13 +193,14 @@ namespace Couteau_Suisse
             do
             {
                 Console.Write("Entrez un nombre en octal : ");
-                intNombreUtilisateur = Convert.ToInt32(Console.ReadLine());
-                if (Regex.IsMatch(Convert.ToString(intNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
+                strNombreUtilisateur = Console.ReadLine();
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
                 else
                 {
+                    intNombreUtilisateur = Convert.ToInt32(strNombreUtilisateur);
                     // Converting the octal number to its decimal equivalent
                     for (j = intNombreUtilisateur; j > 0; j = j / 10)
                     {
@@ -206,6 +227,10 @@ namespace Couteau_Suisse
                 }
             } while (true);
         }
+
+        /// <summary>
+        /// Méthode qui demande à l'utilisateur s'il veut continuer le program, et si oui, s'il veut faire d'autre type de conversions.
+        /// </summary>
         public void ContinuerProgram()
         {
             do
