@@ -30,7 +30,6 @@ namespace Couteau_Suisse
             ConvertisseurMorse morse = new ConvertisseurMorse();
             ConversionBases bases = new ConversionBases();
             Steganographie steganographie = new Steganographie();
-            Test test = new Test();
 
             Console.WriteLine("=== Couteau Suisse – Utilitaires ===");
             Console.WriteLine("1. Convertir du texte en code Morse");
@@ -58,7 +57,7 @@ namespace Couteau_Suisse
                         break;
                     case "3":
                         Console.Clear();
-                        test.ChoisirType();
+                        steganographie.ChoisirType();
                         break;
                 }
             }
