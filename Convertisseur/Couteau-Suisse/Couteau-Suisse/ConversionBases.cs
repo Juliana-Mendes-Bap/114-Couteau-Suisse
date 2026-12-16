@@ -24,6 +24,8 @@ namespace Couteau_Suisse
             Console.WriteLine("2. Binaire > Décimal ");
             Console.WriteLine("3. Binaire > Octal");
             Console.WriteLine("4. Octal > Binaire");
+            Console.WriteLine("5. Décimal > Octal");
+            Console.WriteLine("6. Octal > Décimal");
             do
             {
                 Console.Write("\nVeuillez entrer votre choix : ");
@@ -53,6 +55,14 @@ namespace Couteau_Suisse
                             Console.Clear();
                             ConvertirDe8a2();
                             break;
+                        case "5":
+                            Console.Clear();
+                            ConvertirDe10a8();
+                            break;
+                        case "6":
+                            Console.Clear();
+                            ConvertirDe8a10();
+                            break;
                     }
                 }
             }
@@ -64,7 +74,7 @@ namespace Couteau_Suisse
         /// </summary>
         public void ConvertirDe10a2()
         {
-            int binaire;                    //
+            int binaire;                    // Déclaration de variables
             char[] binaireArray;            //
             string binaireResultat = "";    //
 
@@ -72,7 +82,7 @@ namespace Couteau_Suisse
             {
                 Console.Write("Entrez un nombre en décimal : ");
                 strNombreUtilisateur = Console.ReadLine();
-                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^A-Z]") || !Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^a-z]"))
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
@@ -107,7 +117,7 @@ namespace Couteau_Suisse
             {
                 Console.Write("Entrez un nombre en binaire : ");
                 strNombreUtilisateur = Console.ReadLine();
-                if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
+                if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
@@ -142,7 +152,7 @@ namespace Couteau_Suisse
         /// </summary>
         public void ConvertirDe2a8()
         {  
-            int modulo;             // 
+            int modulo;             // Déclaration de variables
             int division;           //
             char[] nombreBinaire;   //
             char[] nombreOctal;     //
@@ -152,7 +162,7 @@ namespace Couteau_Suisse
                 Console.Write("Entrez un nombre en binaire : ");
                 strNombreUtilisateur = Console.ReadLine();
 
-                if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
+                if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
@@ -168,10 +178,11 @@ namespace Couteau_Suisse
                     {
                         int digit = nombreBinaire.Skip(3 * i).Take(3).Aggregate(0,
                             (x, v) => (int)v - (int)'0' + 2 * x);
-                        // x is the value accumulation
-                        // v is a char '0' or '1' representing a bit and is converted to int 0, 1
+
+                        // x est la valeur d'accumulation 
+                        // v c'est un char '0' ou '1' en bit, qui devient un int 0, 1
                         nombreOctal[i] = (char)(digit + (int)'0');
-                        // convert int to char digit
+                        // Convertir int en char
                     }
                     valeurOctal = new string(nombreOctal);
                     Console.WriteLine($"Résultat en octal : {valeurOctal}");
@@ -186,22 +197,23 @@ namespace Couteau_Suisse
         /// </summary>
         public void ConvertirDe8a2()
         {
-            int p = 1;  // Declaration of variables
-            int dec = 0, i = 1, j, d;
-            int binaire = 0;
+            int p = 1;                              // Déclaration de variables
+            int valeurDecimal = 0, i = 1, j, d;     //
+            int binaire = 0;                        //
 
             do
             {
                 Console.Write("Entrez un nombre en octal : ");
                 strNombreUtilisateur = Console.ReadLine();
-                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]") || !Regex.IsMatch(strNombreUtilisateur, "[^a-z]") || !Regex.IsMatch(strNombreUtilisateur, "[^A-Z]"))
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
                 else
                 {
                     intNombreUtilisateur = Convert.ToInt32(strNombreUtilisateur);
-                    // Converting the octal number to its decimal equivalent
+
+                    // Convertir octal en décimal
                     for (j = intNombreUtilisateur; j > 0; j = j / 10)
                     {
                         d = j % 10;
@@ -210,19 +222,95 @@ namespace Couteau_Suisse
                         else
                             p = p * 8;
 
-                        dec = dec + (d * p);
+                        valeurDecimal = valeurDecimal + (d * p);
                         i++;
                     }
 
-                    /* Converting the obtained decimal equivalent to its binary representation */
+                    // Convertir decimal en binaire
                     i = 1;
-                    for (j = dec; j > 0; j = j / 2)
+                    for (j = valeurDecimal; j > 0; j = j / 2)
                     {
-                        binaire = binaire + (dec % 2) * i;
+                        binaire = binaire + (valeurDecimal % 2) * i;
                         i = i * 10;
-                        dec = dec / 2;
+                        valeurDecimal = valeurDecimal / 2;
                     }
                     Console.WriteLine($"Résultat en binaire : {binaire}");
+                    ContinuerProgram();
+                }
+            } while (true);
+        }
+
+        /// <summary>
+        /// Méthode qui fait la conversion décimal à octal
+        /// </summary>
+        public void ConvertirDe10a8()
+        {
+            int octal;                    // Déclaration de variables
+            char[] octalArray;            //
+            string octalResultat = "";    //
+
+            do
+            {
+                Console.Write("Entrez un nombre en décimal : ");
+                strNombreUtilisateur = Console.ReadLine();
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
+                {
+                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                }
+                else
+                {
+                    intNombreUtilisateur = Convert.ToInt32(strNombreUtilisateur);
+                    while (intNombreUtilisateur > 0)
+                    {
+                        octal = intNombreUtilisateur % 8;
+                        octalResultat += octal;
+                        intNombreUtilisateur = intNombreUtilisateur / 8;
+                    }
+
+                    // L'algorithm rend un donnée inversé, nous allons le remettre normal
+                    // Il est stocker dans un Array pour l'inversé après
+                    octalArray = octalResultat.ToCharArray();
+                    Array.Reverse(octalArray);
+                    octalResultat = new string(octalArray);
+                    Console.WriteLine($"Résultat en octal : {octalResultat}");
+                    ContinuerProgram();
+                }
+            } while (true);
+        }
+
+        /// <summary>
+        /// Méthode qui fait la conversion octal à décimal
+        /// </summary>
+        public void ConvertirDe8a10()
+        {
+            int p = 1;                              // Déclaration de variables
+            int valeurDecimal = 0, i = 1, j, d;     //
+
+            do
+            {
+                Console.Write("Entrez un nombre en octal : ");
+                strNombreUtilisateur = Console.ReadLine();
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
+                {
+                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                }
+                else
+                {
+                    intNombreUtilisateur = Convert.ToInt32(strNombreUtilisateur);
+
+                    // Convertir octal en décimal
+                    for (j = intNombreUtilisateur; j > 0; j = j / 10)
+                    {
+                        d = j % 10;
+                        if (i == 1)
+                            p = p * 1;
+                        else
+                            p = p * 8;
+
+                        valeurDecimal = valeurDecimal + (d * p);
+                        i++;
+                    }
+                    Console.WriteLine($"Résultat en décimal : {valeurDecimal}");
                     ContinuerProgram();
                 }
             } while (true);

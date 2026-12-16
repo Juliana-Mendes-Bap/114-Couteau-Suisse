@@ -16,19 +16,20 @@ namespace Couteau_Suisse
 
         public static void ChoisirConvertisseur()
         {
-            ConvertisseurMorse Morse = new ConvertisseurMorse();
-            ConversionBases Bases = new ConversionBases();
+            ConvertisseurMorse morse = new ConvertisseurMorse();
+            ConversionBases bases = new ConversionBases();
+            Steganographie steganographie = new Steganographie();
 
             Console.WriteLine("=== Couteau Suisse – Utilitaires ===");
             Console.WriteLine("1. Convertir du texte en code Morse");
             Console.WriteLine("2. Convertir des nombres entre différentes bases (Décimal <> Binaire <> Octal)");
-            Console.WriteLine("3. (à venir)");
+            Console.WriteLine("3. Stéganographie");
             do
             {
                 Console.Write("Veuillez entrer votre choix : ");
                 string entreeUtilisateur = Console.ReadLine();
 
-                if (Regex.IsMatch(entreeUtilisateur, "[^1-3]") || !Regex.IsMatch(entreeUtilisateur, "[^a-z]") || !Regex.IsMatch(entreeUtilisateur, "[^A-Z]"))
+                if (Regex.IsMatch(entreeUtilisateur, "[^1-3]"))
                 {
                     Console.WriteLine("Entrée invalide! Ressayer.\n");
                 }
@@ -37,11 +38,15 @@ namespace Couteau_Suisse
                 {
                     case "1":
                         Console.Clear();
-                        Morse.ConvertirEnMorse();
+                        morse.ConvertirEnMorse();
                         break;
                     case "2":
                         Console.Clear();
-                        Bases.ChoisirTypeConversion();
+                        bases.ChoisirTypeConversion();
+                        break;
+                    case "3":
+                        Console.Clear();
+                        steganographie.ChoisirType();
                         break;
                 }
             }
