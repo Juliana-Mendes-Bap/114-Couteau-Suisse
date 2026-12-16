@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Juliana Mendes Baptista
+///Date : 16.12.2026
+///Description : Cette classe va tout simplement prendre la donnée de l'utilisateur pour l'envoyer sur le type de convertion qu'il veut faire
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,16 +13,24 @@ namespace Couteau_Suisse
 {
     internal class Program
     {
+        /// <summary>
+        /// Méthode main du code qui appelle la méthode de choisir le type de convertion
+        /// </summary>
+        /// <param name="args"></param>
         static void Main(string[] args)
         {
             ChoisirConvertisseur();
         }
 
+        /// <summary>
+        /// Cette méthode demande à l'utilisateur quelle convertion il veut faire, et le renvoie sur la bonne classe pour la convertion
+        /// </summary>
         public static void ChoisirConvertisseur()
         {
             ConvertisseurMorse morse = new ConvertisseurMorse();
             ConversionBases bases = new ConversionBases();
             Steganographie steganographie = new Steganographie();
+            Test test = new Test();
 
             Console.WriteLine("=== Couteau Suisse – Utilitaires ===");
             Console.WriteLine("1. Convertir du texte en code Morse");
@@ -31,7 +43,7 @@ namespace Couteau_Suisse
 
                 if (Regex.IsMatch(entreeUtilisateur, "[^1-3]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! La valeur doit être une des options de 1 à 3.\n");
                 }
 
                 switch (entreeUtilisateur)
@@ -46,7 +58,7 @@ namespace Couteau_Suisse
                         break;
                     case "3":
                         Console.Clear();
-                        steganographie.ChoisirType();
+                        test.ChoisirType();
                         break;
                 }
             }

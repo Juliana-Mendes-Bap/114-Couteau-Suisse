@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Juliana Mendes Baptista
+///Date : 16.12.2026
+///Description : Cette classe va faire la steganographie, de encoder et decoder les données des utilisateurs
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -25,7 +29,7 @@ namespace Couteau_Suisse
 
                 if (Regex.IsMatch(entreeUtilisateur, "[^1-2]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Vous devez choisir une option entre 1 et 2.\n");
                 }
                 else
                 {
@@ -45,6 +49,9 @@ namespace Couteau_Suisse
             while (true);
         }
 
+        /// <summary>
+        /// Cette méthode va encoder le texte fourni par l'utilisateur
+        /// </summary>
         public void EncoderTexte()
         {
             do
@@ -54,7 +61,7 @@ namespace Couteau_Suisse
 
                 if (entreeUtilisateur == "")
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! La valeur ne peut pas être vide.\n");
                 }
                 else
                 {
@@ -66,7 +73,7 @@ namespace Couteau_Suisse
 
                         if (!Regex.IsMatch(cacherMessage, "[^1-9]"))
                         {
-                            Console.WriteLine("Entrée invalide! Ressayer.\n");
+                            Console.WriteLine("Entrée invalide! La valeur doit contenir seulement des lettres.\n");
                         }
                         else
                         {
@@ -79,6 +86,9 @@ namespace Couteau_Suisse
             while (true);
         }
 
+        /// <summary>
+        /// Cette méthode va decoder la donnée fourni par l'utilisateur
+        /// </summary>
         public void DecoderTexte()
         {
             do
@@ -88,7 +98,7 @@ namespace Couteau_Suisse
 
                 if (entreeUtilisateur == "")
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! La valeur ne peut pas être vide.\n");
                 }
                 else
                 {
@@ -98,9 +108,14 @@ namespace Couteau_Suisse
             while (true);
         }
 
+        /// <summary>
+        /// Cette méthode va sauvegarder les données de l'utilisateur dans un dossier
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="filePath"></param>
         public void SauvegarderTexte(List<byte> data, string filePath)
         {
-            string path = "D:\\ETML-INF2\\T2\\I114\\M.Hausamman\\Projet\\114-Couteau-Suisse\\TextesEncoder";
+            string path = "D:\\ETML-INF2\\T2\\I114\\M.Hausammann\\Projet\\114-Couteau-Suisse\\TextesEncoder";
             string inputFilePath = Path.Combine(path, "test.txt");
             string outputFilePath = Path.Combine(path, "hiddentest.txt");
 

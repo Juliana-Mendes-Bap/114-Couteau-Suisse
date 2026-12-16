@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Juliana Mendes Baptista
+///Date : 16.12.2026
+///Description : Cette classe va faire la convertion d'un texte normal en code morse
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -12,7 +16,7 @@ namespace Couteau_Suisse
         string phraseAConvertir;
 
         /// <summary>
-        /// Méthode que prend l'entrée de l'utilisateur, la transforme tout en majuscule et les accents en sans accents.
+        /// Méthode que prend l'entrée de l'utilisateur, la transforme tout en majuscule et les accents en sans accents
         /// </summary>
         public void ConvertirEnMorse()
         {
@@ -28,7 +32,7 @@ namespace Couteau_Suisse
                 string convertirPhrase = AjouterCodeMorse(texteMajuscule);
                 if (entreeDUtilisateur == "")
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Vous devez entrer une valeur, pas de vide! \n");
                 }
                 else
                 {
@@ -40,7 +44,7 @@ namespace Couteau_Suisse
         }
 
         /// <summary>
-        /// Méthode qui va prendre l'entrée de l'utilisateur, comparer chaque lettre, la convertir, la retourner pour l'afficher.
+        /// Méthode qui va prendre l'entrée de l'utilisateur, comparer chaque lettre, la convertir, la retourner pour l'afficher
         /// </summary>
         /// <param name="entreeUtilisateur"></param>
         /// <returns></returns>
@@ -170,7 +174,7 @@ namespace Couteau_Suisse
         }
 
         /// <summary>
-        /// Méthode qui demande à l'utilisateur s'il veut continuer le program, et si oui, s'il veut faire d'autre type de conversions.
+        /// Méthode qui demande à l'utilisateur s'il veut continuer le program, et si oui, s'il veut faire d'autre type de conversions
         /// </summary>
         public void ContinuerProgram()
         {

@@ -1,4 +1,8 @@
-﻿using System;
+﻿///ETML 
+///Auteur : Juliana Mendes Baptista
+///Date : 16.12.2026
+///Description : Cette classe va prendre la donnée de l'utilisateur pour pouvoir convertir entre différentes bases (octal - decimal || decimal - binaire || etc...)
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization.Formatters;
@@ -33,7 +37,7 @@ namespace Couteau_Suisse
 
                 if (Regex.IsMatch(entreeUtilisateur, "[^1-6]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Le choix doit être entre 1 et 6.\n");
                 }
                 else
                 {
@@ -84,7 +88,7 @@ namespace Couteau_Suisse
                 strNombreUtilisateur = Console.ReadLine();
                 if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur décimal contient que des chiffres.\n");
                 }
                 else
                 {
@@ -119,7 +123,7 @@ namespace Couteau_Suisse
                 strNombreUtilisateur = Console.ReadLine();
                 if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur binaire contient seulement des bits de 0 et 1.\n");
                 }
                 else
                 {
@@ -164,7 +168,7 @@ namespace Couteau_Suisse
 
                 if (Regex.IsMatch(strNombreUtilisateur, "[^0-1]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur binaire contient seulement des bits de 0 et 1.\n");
                 }
                 else
                 {
@@ -205,9 +209,9 @@ namespace Couteau_Suisse
             {
                 Console.Write("Entrez un nombre en octal : ");
                 strNombreUtilisateur = Console.ReadLine();
-                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-7]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur octal contient seulement des bits de 0 et 7.\n");
                 }
                 else
                 {
@@ -255,7 +259,7 @@ namespace Couteau_Suisse
                 strNombreUtilisateur = Console.ReadLine();
                 if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur décimal contient que des chiffres.\n");
                 }
                 else
                 {
@@ -290,9 +294,9 @@ namespace Couteau_Suisse
             {
                 Console.Write("Entrez un nombre en octal : ");
                 strNombreUtilisateur = Console.ReadLine();
-                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-9]"))
+                if (Regex.IsMatch(Convert.ToString(strNombreUtilisateur), "[^0-7]"))
                 {
-                    Console.WriteLine("Entrée invalide! Ressayer.\n");
+                    Console.WriteLine("Entrée invalide! Une valeur octal contient seulement des bits de 0 et 7.\n");
                 }
                 else
                 {
