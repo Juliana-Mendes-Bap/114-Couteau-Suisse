@@ -23,7 +23,7 @@ namespace Couteau_Suisse
         string dechiffre;               // Message dechiffré
         string fichier;                 // Fichier à lire
         string morse;                   // Message en morse
-        string entreeUtilisateur;
+        string entreeUtilisateur;       // Entrée de l'utilisateur
 
         /// <summary>
         /// Méthode qui permet a l'utilisateur de choisir entre les deux options
