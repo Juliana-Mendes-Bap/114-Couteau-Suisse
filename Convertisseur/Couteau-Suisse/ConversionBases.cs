@@ -1,6 +1,6 @@
 ﻿///ETML 
 ///Auteur : Juliana Mendes Baptista
-///Date : 16.12.2026
+///Date : 11.11.2026
 ///Description : Cette classe va prendre la donnée de l'utilisateur pour pouvoir convertir entre différentes bases (octal - decimal || decimal - binaire || etc...)
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ namespace Couteau_Suisse
     internal class ConversionBases
     {
         int intNombreUtilisateur;       // Reprend l'entrée de l'utilisateur pour le chiffre a convertir
-        string strNombreUtilisateur;    // 
+        string strNombreUtilisateur;    // Même chose mais en string
 
         /// <summary>
         /// Méthode qui permet a l'utilisateur de choisir une conversion
@@ -79,8 +79,8 @@ namespace Couteau_Suisse
         public void ConvertirDe10a2()
         {
             int binaire;                    // Déclaration de variables
-            char[] binaireArray;            //
-            string binaireResultat = "";    //
+            char[] binaireArray;            // Binaire en array
+            string binaireResultat = "";    // Resultat binaire
 
             do
             {
@@ -157,10 +157,10 @@ namespace Couteau_Suisse
         public void ConvertirDe2a8()
         {  
             int modulo;             // Déclaration de variables
-            int division;           //
-            char[] nombreBinaire;   //
-            char[] nombreOctal;     //
-            string valeurOctal;     //
+            int division;           // Division a utiliser
+            char[] nombreBinaire;   // Valeur binaire
+            char[] nombreOctal;     // Valeur octal
+            string valeurOctal;     // Résultat octal
             do
             {
                 Console.Write("Entrez un nombre en binaire : ");
@@ -202,8 +202,8 @@ namespace Couteau_Suisse
         public void ConvertirDe8a2()
         {
             int p = 1;                              // Déclaration de variables
-            int valeurDecimal = 0, i = 1, j, d;     //
-            int binaire = 0;                        //
+            int valeurDecimal = 0, i = 1, j, d;     // Valeur decimal
+            int binaire = 0;                        // Valeur binaire
 
             do
             {
@@ -250,8 +250,8 @@ namespace Couteau_Suisse
         public void ConvertirDe10a8()
         {
             int octal;                    // Déclaration de variables
-            char[] octalArray;            //
-            string octalResultat = "";    //
+            char[] octalArray;            // Les octal en array
+            string octalResultat = "";    // Et finalement le resultat de octal
 
             do
             {
@@ -288,7 +288,7 @@ namespace Couteau_Suisse
         public void ConvertirDe8a10()
         {
             int p = 1;                              // Déclaration de variables
-            int valeurDecimal = 0, i = 1, j, d;     //
+            int valeurDecimal = 0, i = 1, j, d;     // Les valeurs decimal
 
             do
             {

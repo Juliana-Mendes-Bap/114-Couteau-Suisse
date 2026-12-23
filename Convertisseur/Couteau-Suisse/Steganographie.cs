@@ -1,6 +1,6 @@
 ﻿///ETML 
 ///Auteur : Juliana Mendes Baptista
-///Date : 16.12.2026
+///Date : 11.11.2026
 ///Description : Cette classe va faire la steganographie, de encoder et decoder les données des utilisateurs
 using System;
 using System.Collections.Generic;
@@ -16,20 +16,13 @@ namespace Couteau_Suisse
     {
         ConvertisseurMorse morseConvert = new ConvertisseurMorse();
 
-        string porteur;                 //message qui sera montré dans le fichier
-
-        string message;                 //message avant de le cacher
-
-        string messageCache = "";       //message après être caché
-
-        string text;                    //texte à dechiffrer
-
-        string dechiffre;               //message dechiffré
-
-        string file;                    //fichier à lire
-
-        string morse;                   //message en morse
-
+        string porteur;                 // Message qui sera montré dans le fichier
+        string message;                 // Message avant de le cacher
+        string messageCache = "";       // Message après être caché
+        string text;                    // Texte à dechiffrer
+        string dechiffre;               // Message dechiffré
+        string fichier;                 // Fichier à lire
+        string morse;                   // Message en morse
         string entreeUtilisateur;
 
         /// <summary>
@@ -74,16 +67,16 @@ namespace Couteau_Suisse
         {
             do
             {
-                //récupérer le chemin de User\Document
+                // Récupérer le chemin de User\Document
                 string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
-                //récupérer message porteur et message à cacher
+                // Récupérer message porteur et message à cacher
                 Console.WriteLine("Texte porteur (ce que l'on verra) :");
                 porteur = Console.ReadLine();
                 Console.WriteLine("Message secret à cacher (A-Z et espace) :");
                 message = Console.ReadLine();
 
-                //si le message porteur est trop petit mettre un message d'erreur
+                // Si le message porteur est trop petit mettre un message d'erreur
                 if (porteur.Length < message.Length)
                 {
                     Console.WriteLine("Le texte porteur est trop court, veuillez réessayer");
@@ -114,14 +107,14 @@ namespace Couteau_Suisse
         {
             do
             {
-                //récupérer le chemin de User\Document
+                // Récupérer le chemin de User\Document
                 string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
                 Console.WriteLine("Après avoir mis le fichier dans le bon dossier, insérer le nom du fichier:");
 
-                file = Console.ReadLine();
+                fichier = Console.ReadLine();
 
-                StreamReader reader = new StreamReader(Path.Combine(path, file));
+                StreamReader reader = new StreamReader(Path.Combine(path, fichier));
 
                 text = reader.ReadToEnd();
 

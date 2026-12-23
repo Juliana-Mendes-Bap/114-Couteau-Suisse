@@ -1,6 +1,6 @@
 ﻿///ETML 
 ///Auteur : Juliana Mendes Baptista
-///Date : 16.12.2026
+///Date : 11.11.2026
 ///Description : Cette classe va faire la convertion d'un texte normal en code morse
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ namespace Couteau_Suisse
 {
     internal class ConvertisseurMorse
     {
-        string phraseAConvertir;
+        string phraseAConvertir;    // Pour la phrase a convertir
 
         /// <summary>
         /// Méthode que prend l'entrée de l'utilisateur, la transforme tout en majuscule et les accents en sans accents

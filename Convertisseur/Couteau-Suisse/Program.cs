@@ -1,6 +1,6 @@
 ﻿///ETML 
 ///Auteur : Juliana Mendes Baptista
-///Date : 16.12.2026
+///Date : 11.11.2026
 ///Description : Cette classe va tout simplement prendre la donnée de l'utilisateur pour l'envoyer sur le type de convertion qu'il veut faire
 using System;
 using System.Collections.Generic;
@@ -27,9 +27,9 @@ namespace Couteau_Suisse
         /// </summary>
         public static void ChoisirConvertisseur()
         {
-            ConvertisseurMorse morse = new ConvertisseurMorse();
-            ConversionBases bases = new ConversionBases();
-            Steganographie steganographie = new Steganographie();
+            ConvertisseurMorse morse = new ConvertisseurMorse();    // Pour avoir accèss aux méthodes de la classe
+            ConversionBases bases = new ConversionBases();          //
+            Steganographie steganographie = new Steganographie();   //
 
             Console.WriteLine("=== Couteau Suisse – Utilitaires ===");
             Console.WriteLine("1. Convertir du texte en code Morse");
